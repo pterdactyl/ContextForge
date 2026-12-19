@@ -1,8 +1,11 @@
+import os
 from ollama import Client
 
-client = Client(host="http://localhost:11434")
+client = Client(
+    host=os.getenv("OLLAMA_HOST", "http://localhost:11434")
+)
 
-MODEL_NAME = "llama3"
+MODEL_NAME = os.getenv("OLLAMA_MODEL", "llama3")
 
 
 def generate_answer(

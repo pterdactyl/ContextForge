@@ -15,8 +15,8 @@ export default function DocumentList({
 
   async function loadDocuments() {
     try {
-      setError("");
       const data = await getDocuments();
+      setError("");
       setDocuments(data);
     } catch (err) {
       setError(
@@ -27,9 +27,33 @@ export default function DocumentList({
     }
   }
 
-  useEffect(() => {
-    void loadDocuments();
-  }, [refreshKey]);
+useEffect(() => {
+  let cancelled = false;
+
+  getDocuments()
+    .then((data) => {
+      if (!cancelled) {
+        setDocuments(data);
+        setError("");
+      }
+    })
+    .catch((err) => {
+      if (!cancelled) {
+        setError(
+          err instanceof Error ? err.message : "Failed to load documents"
+        );
+      }
+    })
+    .finally(() => {
+      if (!cancelled) {
+        setLoading(false);
+      }
+    });
+
+  return () => {
+    cancelled = true;
+  };
+}, [refreshKey]);
 
   async function handleDelete(id: number) {
     if (!window.confirm("Delete this document?")) return;

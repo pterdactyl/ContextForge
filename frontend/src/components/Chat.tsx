@@ -25,7 +25,7 @@ export default function Chat() {
 
     try {
       const response = await askQuestion(text, conversationId);
-      setConversationId(response.conversationId);
+      setConversationId(response.conversation_id);
 
       setMessages((prev) => [
         ...prev,

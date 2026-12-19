@@ -1,7 +1,8 @@
 import type { ChatResponse } from "../types/chat";
 import type { Document } from "../types/document";
 
-const API_BASE_URL = "http://127.0.0.1:8000";
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000";
 
 export async function uploadDocument(file: File) {
   const formData = new FormData();
